@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prontuário - Dentinho Feliz</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Estilos específicos para a página de prontuário */
+        .page-content {
+            padding: 20px;
+            max-width: 900px;
+            margin: 20px auto;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .search-box input {
+            flex-grow: 1;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .patient-list {
+            list-style: none;
+            padding: 0;
+        }
+        .patient-list li {
+            padding: 15px;
+            margin-bottom: 8px;
+            background-color: #f0f8ff; /* Fundo azul claro para listas */
+            border-left: 5px solid var(--primary-color);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .patient-list li:hover {
+            background-color: #e0f0ff;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1><i class="fas fa-child"></i> Módulo Prontuário</h1>
+    </header>
+
+    <div class="page-content">
+        <div class="agenda-header">
+            <h2>Busca de Pacientes</h2>
+            <a href="index.html" class="btn btn-secondary" style="text-decoration: none;">
+                <i class="fas fa-arrow-left"></i> Voltar ao Painel
+            </a>
+        </div>
+
+        <div class="search-box">
+            <input type="text" placeholder="Buscar por Nome da Criança ou Responsável...">
+            <button class="btn btn-primary"><i class="fas fa-search"></i> Buscar</button>
+        </div>
+
+        <ul class="patient-list">
+            <li>
+                <strong>Maria Eduarda</strong> - 6 anos (Responsável: Ana Silva)
+                <small style="float: right;">Última consulta: 10/09/2025</small>
+            </li>
+            <li>
+                <strong>João Pedro</strong> - 8 anos (Responsável: Carlos Ferreira)
+                <small style="float: right;">Última consulta: 05/10/2025</small>
+            </li>
+            <li>
+                <strong>Clara Beatriz</strong> - 4 anos (Responsável: Sofia Gomes)
+                <small style="float: right;">Última consulta: 15/08/2025</small>
+            </li>
+        </ul>
+    </div>
+
+</body>
+</html>

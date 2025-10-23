@@ -22,7 +22,7 @@
             <div class="info-box">
                 <span id="consultas-hoje" class="value">12</span> Consultas Agendadas
             </div>
-            <button class="btn btn-primary" onclick="mostrarEspecificacao('agenda')">Ver Agenda</button>
+            <a href="agenda.html" class="btn btn-primary" style="text-decoration: none;">Ver Agenda</a>
         </div>
 
         <div class="card prontuario">
@@ -32,7 +32,7 @@
             <div class="info-box">
                 <span id="total-pacientes" class="value">45</span> Pacientes Cadastrados
             </div>
-            <button class="btn btn-secondary" onclick="abrirModalCadastro()">Novo Cadastro</button>
+            <a href="prontuario.html" class="btn btn-secondary" style="text-decoration: none;">Buscar Paciente</a>
         </div>
 
         <div class="card financeiro">
@@ -42,7 +42,7 @@
             <div class="info-box">
                 <span class="value">R$ X.XXX</span> Recebimento do Mês
             </div>
-            <button class="btn btn-tertiary" onclick="mostrarEspecificacao('financas')">Acessar Finanças</button>
+            <button class="btn btn-tertiary">Acessar Finanças</button>
         </div>
 
         <div class="card comunicacao">
@@ -52,16 +52,10 @@
             <div class="info-box">
                 <span class="value">20</span> Lembretes Enviados Hoje
             </div>
-            <button class="btn btn-link" onclick="mostrarEspecificacao('comunicacao')">Configurar Envio</button>
+            <button class="btn btn-link">Configurar Envio</button>
         </div>
 
     </main>
-    
-    <section id="especificacao-area" class="especificacao-area">
-        <h2 id="especificacao-titulo"><i class="fas fa-info-circle"></i> Detalhes do Módulo</h2>
-        <p id="especificacao-conteudo">Clique em um botão de ação (Ver Agenda, Acessar Finanças ou Configurar Envio) para ver as especificações do módulo. O "Novo Cadastro" abre um formulário.</p>
-        <button id="close-spec-btn" onclick="fecharEspecificacao()">&times; Fechar</button>
-    </section>
 
     <footer class="footer">
         <p>&copy; 2025 Dentinho Feliz Gestão. Desenvolvido com <i class="fas fa-heart"></i> e HTML/CSS/JS.</p>
@@ -90,6 +84,4 @@
         </div>
     </div>
 
-    <script src="script.js"></script>
-</body>
-</html>
+    <script
