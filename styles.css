@@ -1,166 +1,87 @@
-/* Paleta de Cores Pediátricas */
-:root {
-    --primary-color: #5BC0DE; /* Azul Bebê / Ciano */
-    --secondary-color: #F0A8B8; /* Rosa Claro / Cuidado */
-    --tertiary-color: #98D8AA; /* Verde Suave / Saúde */
-    --background-color: #F8F8F8; /* Fundo Leve */
-    --text-color: #333333;
-    --shadow-light: 0 4px 8px rgba(0, 0, 0, 0.1);
+/* --- Estilos do Modal (Popup de Cadastro) --- */
+
+.modal {
+    display: none; /* Oculto por padrão */
+    position: fixed; 
+    z-index: 10; 
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    overflow: auto; 
+    background-color: rgba(0,0,0,0.4); /* Fundo preto semi-transparente */
+    padding-top: 60px;
 }
 
-/* Estilos Gerais */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-}
-
-body {
-    background-color: var(--background-color);
-    color: var(--text-color);
-    line-height: 1.6;
-}
-
-/* Cabeçalho */
-.header {
-    background-color: var(--primary-color);
-    color: white;
-    padding: 20px 40px;
-    text-align: center;
-    box-shadow: var(--shadow-light);
-}
-
-.header h1 {
-    font-size: 1.8em;
-    font-weight: bold;
-}
-
-/* Dashboard e Cards */
-.dashboard {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 30px;
+.modal-content {
+    background-color: #fefefe;
+    margin: 5% auto; /* 5% do topo e centralizado */
     padding: 30px;
-    max-width: 1200px;
-    margin: 0 auto;
+    border-radius: 15px;
+    width: 80%; /* Largura do modal */
+    max-width: 500px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    position: relative;
+    animation: fadeIn 0.5s;
 }
 
-.card {
-    background-color: white;
-    padding: 25px;
-    border-radius: 12px;
-    box-shadow: var(--shadow-light);
-    flex: 1 1 calc(50% - 30px); /* 2 colunas em telas maiores, ajusta a largura */
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    transition: transform 0.3s ease;
+@keyframes fadeIn {
+    from {opacity: 0}
+    to {opacity: 1}
 }
 
-.card:hover {
-    transform: translateY(-5px);
-}
-
-.icon {
-    font-size: 3em;
-    margin-bottom: 10px;
-    color: var(--primary-color); /* Cor principal para os ícones */
-}
-
-.card h2 {
-    font-size: 1.5em;
-    margin-bottom: 5px;
-    color: var(--text-color);
-}
-
-.card p {
-    font-size: 0.9em;
-    color: #666;
-    margin-bottom: 15px;
-}
-
-/* Caixa de Informação Rápida */
-.info-box {
-    background-color: #EEE;
-    border-radius: 8px;
-    padding: 10px;
-    margin-bottom: 15px;
-    width: 100%;
-    max-width: 200px;
-}
-
-.info-box .value {
-    display: block;
-    font-size: 1.4em;
+.close-btn {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
     font-weight: bold;
-    color: var(--primary-color);
-}
-
-/* Estilos dos Botões */
-.btn {
-    padding: 10px 20px;
-    border: none;
-    border-radius: 6px;
     cursor: pointer;
-    font-weight: bold;
-    transition: background-color 0.3s ease;
-    width: 100%;
-    max-width: 200px;
 }
 
-.btn-primary {
-    background-color: var(--primary-color);
-    color: white;
-}
-
-.btn-secondary {
-    background-color: var(--secondary-color);
-    color: white;
-}
-
-.btn-tertiary {
-    background-color: var(--tertiary-color);
-    color: white;
-}
-
-.btn-link {
-    background-color: #999;
-    color: white;
-}
-
-.btn:hover {
-    opacity: 0.9;
-}
-
-/* Footer */
-.footer {
-    text-align: center;
-    padding: 15px;
-    background-color: #DDDDDD;
-    color: #555;
-    font-size: 0.8em;
-    margin-top: 20px;
-}
-
-.footer i {
+.close-btn:hover,
+.close-btn:focus {
     color: var(--secondary-color);
+    text-decoration: none;
+    cursor: pointer;
 }
 
-/* Responsividade (Apenas para garantir que funcione bem em dispositivos móveis) */
-@media (max-width: 768px) {
-    .dashboard {
-        flex-direction: column;
-        gap: 20px;
-        padding: 20px;
-    }
+.modal-content h2 {
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    border-bottom: 2px solid #EEE;
+    padding-bottom: 10px;
+}
 
-    .card {
-        flex: 1 1 100%; /* Uma coluna em telas pequenas */
-    }
+/* Estilos do Formulário no Modal */
+.modal-content label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+    font-size: 0.9em;
+}
 
-    .header {
-        padding: 15px 20px;
-    }
+.modal-content input[type="text"],
+.modal-content input[type="tel"],
+.modal-content input[type="date"] {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    border: 1px solid #CCC;
+    border-radius: 5px;
+}
+
+.modal-content .btn-primary {
+    margin-top: 15px;
+    width: auto;
+    padding: 10px 30px;
+}
+
+/* Mensagem de sucesso */
+.mensagem-oculta {
+    color: var(--tertiary-color);
+    font-weight: bold;
+    text-align: center;
+    margin-top: 15px;
+    display: none;
 }

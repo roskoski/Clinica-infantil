@@ -20,7 +20,7 @@
             <h2>Agenda Diária</h2>
             <p>Gerencie horários e confirme consultas dos pequenos pacientes.</p>
             <div class="info-box">
-                <span class="value">12</span> Consultas Agendadas
+                <span id="consultas-hoje" class="value">12</span> Consultas Agendadas
             </div>
             <button class="btn btn-primary">Ver Agenda</button>
         </div>
@@ -30,9 +30,9 @@
             <h2>Prontuário e Histórico</h2>
             <p>Acesse o histórico, odontograma e evolução do tratamento infantil.</p>
             <div class="info-box">
-                <span class="value">45</span> Pacientes Cadastrados
+                <span id="total-pacientes" class="value">45</span> Pacientes Cadastrados
             </div>
-            <button class="btn btn-secondary">Buscar Paciente</button>
+            <button class="btn btn-secondary" onclick="abrirModalCadastro()">Novo Cadastro</button>
         </div>
 
         <div class="card financeiro">
@@ -58,8 +58,32 @@
     </main>
 
     <footer class="footer">
-        <p>&copy; 2025 Dentinho Feliz Gestão. Desenvolvido com <i class="fas fa-heart"></i> e HTML/CSS.</p>
+        <p>&copy; 2025 Dentinho Feliz Gestão. Desenvolvido com <i class="fas fa-heart"></i> e HTML/CSS/JS.</p>
     </footer>
+    
+    <div id="modal-cadastro" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="fecharModalCadastro()">&times;</span>
+            <h2><i class="fas fa-plus-circle"></i> Novo Cadastro de Paciente</h2>
+            <form id="form-cadastro">
+                <label for="nome">Nome da Criança:</label>
+                <input type="text" id="nome" required>
 
+                <label for="responsavel">Nome do Responsável:</label>
+                <input type="text" id="responsavel" required>
+
+                <label for="telefone">Telefone (WhatsApp):</label>
+                <input type="tel" id="telefone">
+
+                <label for="nascimento">Data de Nascimento:</label>
+                <input type="date" id="nascimento">
+                
+                <button type="submit" class="btn btn-primary">Cadastrar</button>
+            </form>
+            <p id="mensagem-cadastro" class="mensagem-oculta">Cadastro realizado com sucesso!</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
 </body>
 </html>
